@@ -1,0 +1,9 @@
+{
+  "$schema":"./node_modules/@angular/cli/lib/config/schema.json",
+  "newProjectRoot":"projects",
+  "projects":{"ciberiot-admin":{"projectType":"application","root":"","sourceRoot":"src","prefix":"app","architect":{
+    "build":{"builder":"@angular-devkit/build-angular:application","options":{"outputPath":"dist/admin","index":"src/index.html","browser":"src/main.ts","polyfills":["zone.js"],"tsConfig":"tsconfig.app.json","inlineStyleLanguage":"scss","assets":[],"styles":["src/global.scss"],"scripts":[]},"configurations":{"production":{"budgets":[{"type":"initial","maximumWarning":"1.5mb","maximumError":"3mb"},{"type":"anyComponentStyle","maximumWarning":"12kb","maximumError":"20kb"}],"outputHashing":"all"},"development":{"optimization":false,"extractLicenses":false,"sourceMap":true}},"defaultConfiguration":"development"},
+    "serve":{"builder":"@angular-devkit/build-angular:dev-server","configurations":{"production":{"buildTarget":"ciberiot-admin:build:production"},"development":{"buildTarget":"ciberiot-admin:build:development"}},"defaultConfiguration":"development"}
+  }}},
+  "cli":{"analytics":false}
+}
