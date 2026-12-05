@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
+:root{--ion-font-family:'DM Sans',Arial,sans-serif;--ion-color-primary:#145574;--ion-color-primary-rgb:20,85,116;--ion-color-primary-contrast:#fff;--ion-color-primary-shade:#124b66;--ion-color-primary-tint:#2c6782}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#f5f7fa}body{font-family:'DM Sans',Arial,sans-serif}ion-app{min-height:100vh}button,input,textarea{font:inherit}
