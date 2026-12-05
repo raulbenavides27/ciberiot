@@ -205,3 +205,5 @@ footer>small{font-size:11px}
   .content-preview-grid:has(>article:only-child){grid-template-columns:1fr}
   .content-preview>img{height:220px}
 }
+
+.nav-admin{color:#b9d9e8!important;font-weight:700}.nav-admin:hover{color:#fff!important}
