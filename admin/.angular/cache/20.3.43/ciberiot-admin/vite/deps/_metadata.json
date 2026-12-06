@@ -1,43 +1,43 @@
 {
-  "hash": "574880d9",
-  "configHash": "5da795bf",
-  "lockfileHash": "73a60266",
-  "browserHash": "b26850df",
+  "hash": "3215d20c",
+  "configHash": "961c1fab",
+  "lockfileHash": "d3cb38f2",
+  "browserHash": "5e8cadce",
   "optimized": {
     "@angular/common": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "b2839e53",
+      "fileHash": "5a7f844d",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "f2a0228f",
+      "fileHash": "017f6570",
       "needsInterop": false
     },
     "@angular/forms": {
       "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
       "file": "@angular_forms.js",
-      "fileHash": "d39fb23e",
+      "fileHash": "c60cb38c",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "f79eba0c",
+      "fileHash": "400f0202",
       "needsInterop": false
     },
     "@ionic/angular": {
       "src": "../../../../../../node_modules/@ionic/angular/fesm2022/ionic-angular.mjs",
       "file": "@ionic_angular.js",
-      "fileHash": "66d49899",
+      "fileHash": "0ee8e943",
       "needsInterop": false
     },
     "zone.js": {
       "src": "../../../../../../node_modules/zone.js/fesm2015/zone.js",
       "file": "zone__js.js",
-      "fileHash": "2b5c4ded",
+      "fileHash": "ff72506d",
       "needsInterop": true
     }
   },
