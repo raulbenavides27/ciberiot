@@ -5,7 +5,9 @@ import { IonicModule } from '@ionic/angular';
 
 type Section='overview'|'inbox'|'content'|'studio'|'weekly'|'sources'|'channels'|'users'|'settings';
 @Component({selector:'app-root',standalone:true,imports:[CommonModule,FormsModule,IonicModule],templateUrl:'./app.component.html',styleUrl:'./app.component.scss'})
-export class AppComponent {\n  // En desarrollo, el sitio público se sirve en el puerto 5500; en producción vive en la raíz del dominio.\n  readonly publicSiteUrl = window.location.port === '4200' ? 'http://localhost:5500/' : '/';
+export class AppComponent {
+  // En desarrollo, el sitio público se sirve en el puerto 5500; en producción vive en la raíz del dominio.
+  readonly publicSiteUrl = window.location.port === '4200' ? 'http://localhost:5500/' : '/';
   loggedIn=false; loginError=''; email='admin@ciberiot.com'; password=''; active:Section='overview'; mobileMenu=false;
   sectionTitles:Record<Section,string>={overview:'Resumen general',inbox:'Recepción y análisis',content:'Publicaciones',studio:'Producción audiovisual',weekly:'Programa semanal',sources:'Fuentes y newsletters',channels:'Canales conectados',users:'Usuarios y permisos',settings:'Configuración IA'};
   mails=[{sender:'Mike Holcomb · Guarding Gears',subject:'Hack or Bad Update? Down Is Still Down.',date:'Hoy · 09:42',category:'OT / ICS',status:'Nuevo',summary:'Boletín sobre interrupciones de servicios, incidentes OT/ICS, vulnerabilidades industriales y continuidad operacional.'},{sender:'SecurityWeek',subject:'Industrial cybersecurity weekly briefing',date:'Ayer · 16:20',category:'Ciberseguridad',status:'Analizado',summary:'Resumen de vulnerabilidades y alertas de seguridad relevantes para entornos industriales.'},{sender:'Industria Noticias',subject:'Automatización y energía: resumen semanal',date:'03 dic · 11:10',category:'Industria',status:'Nuevo',summary:'Noticias sobre minería, energía, automatización y tecnología aplicada.'}];
