@@ -5,7 +5,7 @@
   </div>
   <div class="admin-shell" *ngIf="loggedIn">
     <aside class="sidebar" [class.open]="mobileMenu"><a class="side-brand" [href]="publicSiteUrl"><img class="brand-logo" src="/assets/ciberiot-logo.svg" alt="CiberIoT"><span><b>CiberIoT</b><small>ADMIN STUDIO</small></span></a><div class="workspace"><span class="online-dot"></span><span><b>Administración IA</b><small>Entorno de trabajo</small></span></div><div class="nav-caption">OPERACIÓN EDITORIAL</div>
-      <button *ngFor="let item of [{id:'overview',label:'Resumen',icon:'grid-outline'},{id:'inbox',label:'Newsletters',icon:'mail-outline'},{id:'content',label:'Publicaciones',icon:'create-outline'},{id:'studio',label:'Estudio audiovisual',icon:'videocam-outline'},{id:'weekly',label:'Programa semanal',icon:'calendar-outline'}]" [class.active]="active===item.id" (click)="navigate($any(item.id))"><ion-icon [name]="item.icon"></ion-icon>{{item.label}}<span *ngIf="item.id==='inbox'" class="count">3</span></button>
+      <button *ngFor="let item of [{id:'overview',label:'Resumen',icon:'grid-outline'},{id:'inbox',label:'Newsletters',icon:'mail-outline'},{id:'content',label:'Publicaciones',icon:'create-outline'},{id:'studio',label:'Estudio audiovisual',icon:'videocam-outline'},{id:'weekly',label:'Programa semanal',icon:'calendar-outline'},{id:'calendar',label:'Calendario editorial',icon:'calendar-number-outline'}]" [class.active]="active===item.id" (click)="navigate($any(item.id))"><ion-icon [name]="item.icon"></ion-icon>{{item.label}}<span *ngIf="item.id==='inbox'" class="count">3</span></button>
       <div class="nav-caption config-caption">CONFIGURACIÓN</div><button *ngFor="let item of [{id:'sources',label:'Fuentes y suscripciones',icon:'radio-outline'},{id:'channels',label:'Canales conectados',icon:'share-social-outline'},{id:'users',label:'Usuarios y permisos',icon:'people-outline'},{id:'settings',label:'Configuración IA',icon:'settings-outline'}]" [class.active]="active===item.id" (click)="navigate($any(item.id))"><ion-icon [name]="item.icon"></ion-icon>{{item.label}}</button>
       <div class="side-bottom"><div class="admin-user"><span class="user-avatar">AD</span><span><b>Administrador</b><small>Acceso de demostración</small></span><button class="logout" (click)="logout()" aria-label="Cerrar sesión"><ion-icon name="log-out-outline"></ion-icon></button></div><a [href]="publicSiteUrl">← Sitio público</a></div>
     </aside>
@@ -23,9 +23,104 @@
           <section *ngSwitchCase="'weekly'"><div class="welcome-row"><div><span class="overline">YOUTUBE · EDICIÓN EDITORIAL</span><h1>Programa semanal</h1><p>Reúne las noticias seleccionadas y prepara un resumen audiovisual de la semana.</p></div><ion-button (click)="notify('Edición semanal de demostración creada.')">Crear edición</ion-button></div><div class="weekly-layout"><div class="weekly-screen"><span>CIBERIOT · RESUMEN SEMANAL</span><ion-icon name="play-circle-outline"></ion-icon><h2>Lo que marcó la semana<br>en tecnología e industria</h2><small>VISTA PREVIA DEL PROGRAMA</small></div><article class="surface weekly-config"><h2>Configuración de edición</h2><ion-item><ion-label>Duración estimada</ion-label><ion-select value="5-8"><ion-select-option value="5-8">5 a 8 minutos</ion-select-option><ion-select-option value="8-12">8 a 12 minutos</ion-select-option></ion-select></ion-item><ion-item><ion-checkbox checked>Incluir subtítulos</ion-checkbox></ion-item><ion-item><ion-checkbox checked>Narración sintética</ion-checkbox></ion-item><ion-button expand="block" (click)="notify('Configuración guardada en la demostración.')">Guardar edición</ion-button></article></div></section>
           <section *ngSwitchCase="'sources'"><div class="welcome-row"><div><span class="overline">ORIGEN DE INFORMACIÓN</span><h1>Fuentes y newsletters</h1><p>Administra los boletines y sitios que alimentan el sistema editorial.</p></div><ion-button (click)="notify('El formulario de fuente se conectará a la base de datos Firebase.')">Agregar fuente</ion-button></div><div class="surface table-wrap"><table><thead><tr><th>Fuente</th><th>Tipo</th><th>Temática</th><th>Estado</th></tr></thead><tbody><tr><td><b>Guarding Gears</b><small>Mike Holcomb</small></td><td>Newsletter</td><td>OT / ICS</td><td><ion-badge color="success">Ejemplo</ion-badge></td></tr><tr><td><b>SecurityWeek</b><small>Boletín sectorial</small></td><td>Newsletter</td><td>Ciberseguridad</td><td><ion-badge color="success">Ejemplo</ion-badge></td></tr><tr><td><b>Industria Noticias</b><small>Fuente de demostración</small></td><td>Noticias</td><td>Minería / energía</td><td><ion-badge>Demo</ion-badge></td></tr></tbody></table></div></section>
           <section *ngSwitchCase="'channels'"><div class="welcome-row"><div><span class="overline">DISTRIBUCIÓN</span><h1>Canales conectados</h1><p>Controla las cuentas sociales donde se distribuirán las publicaciones y videos.</p></div></div><div class="channel-grid"><article class="surface channel-card" *ngFor="let channel of [{name:'LinkedIn',desc:'Publicaciones profesionales',icon:'logo-linkedin'},{name:'Instagram',desc:'Reels y publicaciones',icon:'logo-instagram'},{name:'Facebook',desc:'Videos y publicaciones',icon:'logo-facebook'},{name:'YouTube',desc:'Programa semanal',icon:'logo-youtube'},{name:'X',desc:'Canal por habilitar',icon:'logo-twitter'}]"><ion-icon [name]="channel.icon"></ion-icon><div><b>{{channel.name}}</b><small>{{channel.desc}}</small></div><ion-badge color="medium">Pendiente</ion-badge></article></div></section>
-          <section *ngSwitchCase="'users'"><div class="welcome-row"><div><span class="overline">CONTROL DE ACCESO</span><h1>Usuarios y permisos</h1><p>Las cuentas se crean desde administración; no existe auto-registro público.</p></div><ion-button (click)="showCreateUser=!showCreateUser">Crear usuario</ion-button></div><div class="surface editor" *ngIf="showCreateUser"><h2>Alta de usuario</h2><ion-input label="Correo electrónico" labelPlacement="stacked" [(ngModel)]="newUserEmail"></ion-input><ion-select label="Rol" labelPlacement="stacked" [(ngModel)]="newUserRole"><ion-select-option value="Administrador">Administrador</ion-select-option><ion-select-option value="Editor">Editor</ion-select-option><ion-select-option value="Revisor">Revisor</ion-select-option></ion-select><ion-button (click)="createUser()">Crear acceso</ion-button></div><div class="surface table-wrap"><table><thead><tr><th>Usuario</th><th>Rol</th><th>Acceso</th></tr></thead><tbody><tr><td><b>Administrador principal</b><small>admin@ciberiot.com</small></td><td>Administrador</td><td><ion-badge color="success">Activo · demo</ion-badge></td></tr></tbody></table></div></section>
-          <section *ngSwitchCase="'settings'"><div class="welcome-row"><div><span class="overline">MODELOS Y AUTOMATIZACIÓN</span><h1>Configuración IA</h1><p>Parámetros editoriales, modelos y automatizaciones que controlarán los flujos de contenido.</p></div></div><div class="settings-grid"><article class="surface setting-card"><span>✦</span><h2>Análisis editorial</h2><p>Clasificación temática, relevancia, extracción de hechos y resumen.</p><ion-badge>Por configurar</ion-badge></article><article class="surface setting-card"><span>文</span><h2>Traducción</h2><p>Traducción contextual de newsletters y selección de idioma de salida.</p><ion-badge>Por configurar</ion-badge></article><article class="surface setting-card"><span>◉</span><h2>Generación audiovisual</h2><p>Guiones, narración sintética, recursos visuales y subtítulos.</p><ion-badge>Por configurar</ion-badge></article><article class="surface setting-card"><span>↗</span><h2>Publicación y aprobación</h2><p>Revisión humana, programación y permisos de publicación.</p><ion-badge>Por configurar</ion-badge></article></div></section>
-        </ng-container>
+          <section *ngSwitchCase="'users'">
+  <div class="welcome-row">
+    <div><span class="overline">ADMINISTRACIÓN Y SEGURIDAD</span><h1>Usuarios y permisos</h1><p>Administra las cuentas y define qué acciones puede realizar cada perfil dentro de la plataforma.</p></div>
+    <ion-button (click)="showCreateUser=!showCreateUser"><ion-icon slot="start" name="person-add-outline"></ion-icon> Nuevo usuario</ion-button>
+  </div>
+  <div class="surface editor" *ngIf="showCreateUser">
+    <h2>Alta de usuario</h2>
+    <ion-input label="Correo electrónico" labelPlacement="stacked" [(ngModel)]="newUserEmail"></ion-input>
+    <ion-select label="Rol" labelPlacement="stacked" [(ngModel)]="newUserRole">
+      <ion-select-option value="Administrador">Administrador</ion-select-option>
+      <ion-select-option value="Editor">Editor</ion-select-option>
+      <ion-select-option value="Aprobador">Aprobador</ion-select-option>
+      <ion-select-option value="Consulta">Consulta</ion-select-option>
+    </ion-select>
+    <ion-button (click)="createUser()">Crear acceso</ion-button>
+    <ion-button fill="clear" (click)="showCreateUser=false">Cancelar</ion-button>
+  </div>
+  <div class="surface table-wrap">
+    <div class="section-head"><div><h2>Usuarios del sistema</h2><p>Cuentas de referencia del entorno de demostración</p></div><span class="soft-tag">ROLES INICIALES</span></div>
+    <table><thead><tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Último acceso</th></tr></thead>
+      <tbody>
+        <tr><td><b>Administrador principal</b></td><td>admin@ciberiot.com</td><td>Administrador</td><td><ion-badge color="success">Activo · demo</ion-badge></td><td>Sesión actual</td></tr>
+        <tr><td><b>Editor de contenidos</b></td><td>editor@ciberiot.com</td><td>Editor</td><td><ion-badge color="medium">Invitación pendiente</ion-badge></td><td>—</td></tr>
+        <tr><td><b>Revisor editorial</b></td><td>revisor@ciberiot.com</td><td>Aprobador</td><td><ion-badge color="medium">Invitación pendiente</ion-badge></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="section-head permission-heading"><div><h2>Matriz de permisos</h2><p>Propuesta inicial para validar los accesos por perfil</p></div></div>
+  <div class="surface table-wrap permission-wrap">
+    <table class="permission-table"><thead><tr><th>Acción</th><th>Administrador</th><th>Editor</th><th>Aprobador</th><th>Consulta</th></tr></thead>
+      <tbody>
+        <tr><td>Ver bandeja y fuentes</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Editar borradores</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+        <tr><td>Solicitar generación IA</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+        <tr><td>Aprobar contenido</td><td>✓</td><td>—</td><td>✓</td><td>—</td></tr>
+        <tr><td>Programar publicaciones</td><td>✓</td><td>✓*</td><td>✓</td><td>—</td></tr>
+        <tr><td>Publicar / conectar canales</td><td>✓</td><td>—</td><td>✓*</td><td>—</td></tr>
+        <tr><td>Administrar usuarios y permisos</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p class="table-foot">* Permisos sujetos a la política editorial definitiva. Esta matriz es referencial y todavía no aplica restricciones reales.</p>
+  </div>
+</section>
+          <section *ngSwitchCase="'settings'">
+  <div class="welcome-row"><div><span class="overline">CONFIGURACIÓN DE PROCESAMIENTO</span><h1>Configuración IA</h1><p>Define los servicios que podrán intervenir en cada etapa del flujo editorial y audiovisual.</p></div></div>
+  <div class="settings-grid">
+    <article class="surface setting-card"><span>✦</span><small class="setting-category">TEXTO</small><h2>Análisis y redacción</h2><p>Clasificar newsletters, extraer hechos, identificar temas, resumir y generar borradores.</p><b>Proveedor a evaluar</b><strong>OpenAI API</strong><small>Alternativa local: Ollama con un modelo compatible, sujeto a la capacidad del equipo.</small><ion-badge color="medium">Por configurar</ion-badge></article>
+    <article class="surface setting-card"><span>文</span><small class="setting-category">IDIOMAS</small><h2>Traducción</h2><p>Traducir newsletters y contenidos, conservando el contexto técnico y seleccionando idioma de salida.</p><b>Proveedor</b><strong>Por definir</strong><small>La traducción puede formar parte del flujo de análisis editorial.</small><ion-badge color="medium">Por configurar</ion-badge></article>
+    <article class="surface setting-card"><span>♫</span><small class="setting-category">AUDIO</small><h2>Narración sintética</h2><p>Convertir guiones aprobados en locuciones naturales en español.</p><b>Proveedor a evaluar</b><strong>ElevenLabs</strong><small>Alternativas: motores TTS locales o del sistema. Revisar calidad y licencias.</small><ion-badge color="medium">Por configurar</ion-badge></article>
+    <article class="surface setting-card"><span>▷</span><small class="setting-category">VIDEO</small><h2>Composición audiovisual</h2><p>Combinar plantillas, imágenes autorizadas, clips, voz y subtítulos.</p><b>Proveedor a evaluar</b><strong>Creatomate</strong><small>Alternativa: FFmpeg con plantillas propias y mayor desarrollo técnico.</small><ion-badge color="medium">Por configurar</ion-badge></article>
+    <article class="surface setting-card"><span>⌁</span><small class="setting-category">AUTOMATIZACIÓN</small><h2>Orquestación</h2><p>Coordinar correo, base de datos, IA, revisión humana y publicación.</p><b>Herramienta a evaluar</b><strong>n8n</strong><small>Puede autoalojarse; considerar servidor, mantenimiento y conectores.</small><ion-badge color="medium">Por configurar</ion-badge></article>
+    <article class="surface setting-card"><span>↗</span><small class="setting-category">DISTRIBUCIÓN</small><h2>Publicación y aprobación</h2><p>Gestionar revisión humana, programación, canales y permisos de publicación.</p><b>Integraciones</b><strong>APIs de redes sociales</strong><small>OAuth y permisos de cada plataforma deberán validarse antes de conectar.</small><ion-badge color="medium">Por configurar</ion-badge></article>
+  </div>
+  <div class="notice-banner settings-notice"><ion-icon name="information-circle-outline"></ion-icon><div><b>Costos, credenciales y seguridad</b><p>La prioridad es evaluar herramientas gratuitas o autoalojadas. Las API comerciales pueden cobrar por consumo. Las claves y tokens deberán guardarse en el backend, nunca en el navegador ni en Git.</p></div></div>
+</section>
+        <section *ngSwitchCase="'calendar'">
+  <div class="welcome-row">
+    <div><span class="overline">PLANIFICACIÓN Y ORGANIZACIÓN</span><h1>Calendario editorial</h1><p>Organiza publicaciones, tareas, producción audiovisual y recordatorios desde una vista central.</p></div>
+    <ion-button (click)="showCalendarForm=!showCalendarForm"><ion-icon slot="start" name="add-outline"></ion-icon> Añadir actividad</ion-button>
+  </div>
+  <div class="surface calendar-create" *ngIf="showCalendarForm">
+    <h2>Nueva actividad</h2>
+    <div class="calendar-form-grid">
+      <ion-input label="Nombre de la actividad" labelPlacement="stacked" placeholder="Ej. Preparar publicación semanal" [(ngModel)]="newCalendarTitle"></ion-input>
+      <ion-input label="Fecha" labelPlacement="stacked" type="date" [(ngModel)]="newCalendarDate"></ion-input>
+      <ion-select label="Tipo de actividad" labelPlacement="stacked" [(ngModel)]="newCalendarType">
+        <ion-select-option value="Tarea">Tarea</ion-select-option><ion-select-option value="LinkedIn">LinkedIn</ion-select-option><ion-select-option value="Instagram">Instagram / Facebook</ion-select-option><ion-select-option value="YouTube">YouTube</ion-select-option><ion-select-option value="Producción">Producción audiovisual</ion-select-option><ion-select-option value="Recordatorio">Recordatorio</ion-select-option>
+      </ion-select>
+      <ion-input label="Responsable" labelPlacement="stacked" placeholder="Nombre del responsable" [(ngModel)]="newCalendarResponsible"></ion-input>
+    </div>
+    <div class="calendar-form-actions"><ion-button (click)="addCalendarEvent()">Guardar actividad</ion-button><ion-button fill="clear" color="medium" (click)="showCalendarForm=false">Cancelar</ion-button></div>
+  </div>
+  <div class="calendar-layout">
+    <article class="surface calendar-panel">
+      <div class="calendar-toolbar">
+        <div><h2>{{calendarMonthLabel}}</h2><p>Planificación mensual · Actividades de demostración</p></div>
+        <div class="calendar-nav"><ion-button fill="outline" size="small" (click)="changeCalendarMonth(-1)" aria-label="Mes anterior"><ion-icon name="chevron-back-outline"></ion-icon></ion-button><ion-button fill="outline" size="small" (click)="goToCurrentMonth()">Hoy</ion-button><ion-button fill="outline" size="small" (click)="changeCalendarMonth(1)" aria-label="Mes siguiente"><ion-icon name="chevron-forward-outline"></ion-icon></ion-button></div>
+      </div>
+      <div class="calendar-grid">
+        <div class="calendar-weekday" *ngFor="let day of calendarWeekdays">{{day}}</div>
+        <div class="calendar-day" *ngFor="let cell of calendarCells" [class.other-month]="!cell.inMonth" [class.today]="cell.isToday">
+          <span class="calendar-day-number">{{cell.date | date:'d'}}</span>
+          <button class="calendar-event" *ngFor="let event of cell.events" [class.event-linkedin]="event.type==='LinkedIn'" [class.event-instagram]="event.type==='Instagram'" [class.event-youtube]="event.type==='YouTube'" [class.event-task]="event.type==='Tarea'||event.type==='Recordatorio'" [class.event-production]="event.type==='Producción'" (click)="notify(event.title + (event.responsible ? ' · Responsable: '+event.responsible : ''))">{{event.title}}</button>
+        </div>
+      </div>
+      <div class="calendar-legend"><span><i class="legend-linkedin"></i> LinkedIn</span><span><i class="legend-instagram"></i> Instagram / Facebook</span><span><i class="legend-youtube"></i> YouTube</span><span><i class="legend-task"></i> Tareas y recordatorios</span><span><i class="legend-production"></i> Producción</span></div>
+    </article>
+    <aside class="surface calendar-side">
+      <span class="overline">ORGANIZACIÓN</span><h2>Tipos de actividades</h2>
+      <div class="calendar-side-item"><i class="legend-task"></i><div><b>Tareas</b><small>Actividades pendientes y compromisos.</small></div></div>
+      <div class="calendar-side-item"><i class="legend-linkedin"></i><div><b>Publicaciones</b><small>Contenido planificado para redes sociales.</small></div></div>
+      <div class="calendar-side-item"><i class="legend-production"></i><div><b>Producción</b><small>Guiones, videos y recursos audiovisuales.</small></div></div>
+      <div class="calendar-side-item"><i class="legend-task"></i><div><b>Recordatorios</b><small>Fechas importantes y vencimientos.</small></div></div>
+      <p class="calendar-side-note">Las actividades de esta primera versión son locales al prototipo. La persistencia y asignación real de tareas se conectarán después.</p>
+    </aside>
+  </div>
+</section>
+</ng-container>
         <footer class="page-footer">CiberIoT · Centro de administración IA <span>Prototipo técnico · Integraciones pendientes</span></footer>
       </div>
     </main>
