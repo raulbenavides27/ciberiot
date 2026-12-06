@@ -48,3 +48,11 @@
 .channel-card,.production-row{background:rgba(9,34,64,.92)}
 .page-footer{border-top-color:#315779;color:#9bb7d1}
 @media(max-width:760px){.public-shortcut{display:none}.brand-logo{width:43px;height:43px}}
+
+
+/* Controles nativos del acceso de demostración: independientes de Ionic */
+.login-icon svg{width:25px;height:25px;display:block}
+.login-submit{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;margin:25px 0 0;padding:0 18px;border:0;border-radius:8px;background:#0c4167;color:#fff;font:700 14px Inter,Arial,sans-serif;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.login-submit:hover{background:#14618e;transform:translateY(-1px)}
+.login-submit:focus-visible{outline:3px solid #63dce9;outline-offset:3px}
+.login-submit span{font-size:19px;line-height:1}
