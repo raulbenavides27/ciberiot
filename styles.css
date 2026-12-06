@@ -415,3 +415,100 @@ footer>small{font-size:11px}
   .hero-brand-copy strong{font-size:21px !important}
   #tema-ot .topic-image{height:190px}
 }
+
+
+/* Ajuste final responsive de identidad de portada */
+.newsroom-hero{
+  grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);
+  align-items:center;
+  gap:clamp(24px,3.5vw,52px);
+}
+.hero-brand-panel{
+  width:min(100%,390px) !important;
+  max-width:390px !important;
+  min-height:164px !important;
+  padding:20px 22px !important;
+  gap:16px !important;
+}
+.hero-brand-logo{
+  width:92px !important;
+  max-width:92px !important;
+  max-height:92px !important;
+  height:auto !important;
+}
+.hero-brand-copy{
+  min-width:0;
+  flex:1 1 auto;
+  padding-left:16px !important;
+  gap:9px !important;
+}
+.hero-brand-copy span{
+  font-size:10px !important;
+  line-height:1.45 !important;
+  letter-spacing:.01em !important;
+}
+.hero-brand-copy strong{
+  font-size:clamp(20px,2vw,25px) !important;
+  line-height:1.16 !important;
+}
+@media(max-width:900px){
+  .newsroom-hero{
+    grid-template-columns:minmax(0,1fr);
+    gap:26px;
+    padding-block:64px;
+  }
+  .newsroom-hero .hero-copy{max-width:720px}
+  .hero-brand-panel{
+    justify-self:start !important;
+    width:min(100%,390px) !important;
+    max-width:390px !important;
+  }
+  .hero-brand-logo{
+    width:82px !important;
+    max-width:82px !important;
+    max-height:82px !important;
+  }
+}
+@media(max-width:680px){
+  .newsroom-hero{
+    grid-template-columns:minmax(0,1fr);
+    gap:22px;
+    padding:48px 22px 34px;
+    min-height:0;
+    background-image:
+      linear-gradient(180deg,rgba(3,15,31,.86),rgba(3,18,37,.76)),
+      url("./assets/hero-industria-mobile.webp?v=4") !important;
+    background-position:center 42% !important;
+    background-size:cover !important;
+  }
+  .newsroom-hero .hero-copy{padding:0;max-width:100%}
+  .newsroom-hero h1{
+    font-size:clamp(34px,9vw,44px);
+    line-height:1.06;
+    overflow-wrap:normal;
+  }
+  .newsroom-hero .lead{font-size:15px;line-height:1.6}
+  .hero-brand-panel{
+    width:100% !important;
+    max-width:370px !important;
+    min-height:0 !important;
+    padding:16px 17px !important;
+    gap:13px !important;
+    justify-self:start !important;
+  }
+  .hero-brand-logo{
+    width:70px !important;
+    max-width:70px !important;
+    max-height:70px !important;
+  }
+  .hero-brand-copy{padding-left:13px !important;gap:7px !important}
+  .hero-brand-copy span{font-size:9px !important}
+  .hero-brand-copy strong{font-size:clamp(19px,5.8vw,23px) !important}
+}
+@media(max-width:380px){
+  .newsroom-hero{padding-inline:17px}
+  .hero-brand-panel{padding:13px !important;gap:10px !important}
+  .hero-brand-logo{width:62px !important;max-width:62px !important;max-height:62px !important}
+  .hero-brand-copy{padding-left:10px !important}
+  .hero-brand-copy strong{font-size:19px !important}
+}
