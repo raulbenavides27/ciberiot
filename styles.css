@@ -207,3 +207,32 @@ footer>small{font-size:11px}
 }
 
 .nav-admin{color:#b9d9e8!important;font-weight:700}.nav-admin:hover{color:#fff!important}
+
+
+/* Portada simplificada: eslogan libre, sin tarjeta ni fotografía secundaria */
+.newsroom-hero{
+  grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);
+}
+.hero-slogan{
+  justify-self:end;
+  align-self:center;
+  max-width:430px;
+  color:#fff;
+  font-size:clamp(30px,3.7vw,52px);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-.045em;
+  text-align:right;
+  text-shadow:0 3px 24px rgba(0,0,0,.55);
+}
+.hero-slogan strong{font-weight:inherit}
+@media(max-width:680px){
+  .newsroom-hero{grid-template-columns:1fr}
+  .hero-slogan{
+    justify-self:end;
+    max-width:80%;
+    margin-top:10px;
+    font-size:clamp(27px,7vw,36px);
+    text-align:right;
+  }
+}
