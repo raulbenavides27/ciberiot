@@ -56,3 +56,13 @@
 .login-submit:hover{background:#14618e;transform:translateY(-1px)}
 .login-submit:focus-visible{outline:3px solid #63dce9;outline-offset:3px}
 .login-submit span{font-size:19px;line-height:1}
+
+
+.demo-access-panel{display:flex;align-items:flex-start;gap:12px;padding:15px 16px;margin:4px 0 18px;border:1px solid #d9e8ef;border-radius:10px;background:#f2f8fb;color:#31576b}
+.demo-access-panel>ion-icon{font-size:21px;color:#147b91;flex:0 0 auto;margin-top:1px}
+.demo-access-panel b,.demo-access-panel span{display:block}
+.demo-access-panel b{font-size:12px;margin-bottom:5px;color:#24475b}
+.demo-access-panel span{font-size:11px;line-height:1.5;color:#647b89}
+.login-card .login-submit{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 17px;border:0;border-radius:8px;background:#0c4167;color:#fff;font:700 13px inherit;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.login-card .login-submit:hover{background:#105781;transform:translateY(-1px)}
+.login-card .login-submit:focus-visible{outline:3px solid #7ac9dd;outline-offset:3px}
