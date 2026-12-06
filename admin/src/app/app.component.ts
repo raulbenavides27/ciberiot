@@ -2,11 +2,24 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
+import { FirebaseService } from './core/firebase.service';
 
 type Section='overview'|'inbox'|'content'|'studio'|'weekly'|'calendar'|'sources'|'channels'|'users'|'settings';
 type CalendarEntry={id:number;title:string;date:string;type:string;responsible:string};
 @Component({selector:'app-root',standalone:true,imports:[CommonModule,FormsModule,IonicModule],templateUrl:'./app.component.html',styleUrl:'./app.component.scss'})
 export class AppComponent {
+  constructor(private readonly firebase: FirebaseService) {
+    this.firebase.user$.subscribe(user => {
+      if (user) this.loggedIn = true;
+      else if (this.firebase.enabled) this.loggedIn = false;
+    });
+  }
+  get firebaseEnabled(): boolean { return this.firebase.enabled; }
+  async loginWithFirebase() {
+    if (!this.email.trim() || !this.password) { this.loginError = 'Ingresa tu correo y contraseña.'; return; }
+    try { await this.firebase.signIn(this.email.trim(), this.password); this.loginError = ''; }
+    catch (error) { this.loginError = error instanceof Error ? error.message : 'No fue posible iniciar sesión.'; }
+  }
   // En desarrollo, el sitio público se sirve en el puerto 5500; en producción vive en la raíz del dominio.
   readonly publicSiteUrl = window.location.port === '4200' ? 'http://localhost:5500/' : '/';
   loggedIn=false; loginError=''; email='admin@ciberiot.com'; password=''; active:Section='overview'; mobileMenu=false;
@@ -33,7 +46,7 @@ export class AppComponent {
   goToCurrentMonth(){const now=new Date();this.calendarDate=new Date(now.getFullYear(),now.getMonth(),1);}
   addCalendarEvent(){if(!this.newCalendarTitle.trim()||!this.newCalendarDate){this.notify('Ingresa un nombre y una fecha para la actividad.');return;}this.calendarEvents.push({id:Date.now(),title:this.newCalendarTitle.trim(),date:this.newCalendarDate,type:this.newCalendarType,responsible:this.newCalendarResponsible.trim()});this.newCalendarTitle='';this.newCalendarResponsible='';this.showCalendarForm=false;this.notify('Actividad añadida al calendario de demostración.');}
   enterDemo(){this.loggedIn=true;this.loginError='';this.active='overview';}
-  logout(){this.loggedIn=false;this.password='';this.active='overview';}
+  async logout(){if(this.firebase.enabled){try{await this.firebase.signOut();}catch{this.notify('No fue posible cerrar la sesión.');return;}}this.loggedIn=false;this.password='';this.active='overview';}
   navigate(s:Section){this.active=s;this.mobileMenu=false;}
   analyze(){this.mails[this.selectedMail].status='Analizado';this.toastMessage='Análisis de demostración completado. No se ejecutó un modelo externo.';}
   approve(post:any){post.status='Aprobado';this.toastMessage='Publicación aprobada en el prototipo.';}
