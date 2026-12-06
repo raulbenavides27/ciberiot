@@ -359,3 +359,59 @@ footer>small{font-size:11px}
   .hero-brand-copy span{font-size:9px}
   .hero-brand-copy strong{font-size:clamp(21px,6vw,27px)}
 }
+
+
+/* Portada CiberIoT: nueva fotografía minera y marca en escala secundaria */
+.newsroom-hero{
+  background-image:
+    linear-gradient(90deg,rgba(3,15,31,.86) 0%,rgba(3,18,37,.68) 52%,rgba(3,18,37,.28) 100%),
+    url("./assets/neumatico-mineria.webp?v=3") !important;
+  background-position:center 48% !important;
+  background-size:cover !important;
+}
+.hero-brand-panel{
+  width:min(100%,390px) !important;
+  max-width:390px !important;
+  min-height:170px !important;
+  padding:22px 24px !important;
+  gap:16px !important;
+  justify-self:end !important;
+}
+.hero-brand-logo{
+  width:64px !important;
+  max-width:64px !important;
+  max-height:64px !important;
+  height:auto !important;
+}
+.hero-brand-copy{padding-left:16px !important;gap:9px !important}
+.hero-brand-copy span{
+  font-size:10px !important;
+  letter-spacing:.015em !important;
+  text-transform:none !important;
+  line-height:1.45 !important;
+}
+.hero-brand-copy strong{font-size:clamp(20px,2vw,26px) !important;line-height:1.14 !important}
+#tema-ot{padding:0 0 24px;overflow:hidden}
+#tema-ot .topic-image{
+  display:block;width:100%;height:160px;object-fit:cover;
+  margin:0 0 22px;border-radius:0;
+}
+#tema-ot>span,#tema-ot>h3,#tema-ot>p{margin-left:24px;margin-right:24px}
+@media(max-width:900px){
+  .hero-brand-panel{justify-self:start !important;max-width:360px !important;min-height:150px !important}
+  .hero-brand-logo{width:58px !important;max-width:58px !important;max-height:58px !important}
+}
+@media(max-width:680px){
+  .newsroom-hero{
+    background-image:
+      linear-gradient(180deg,rgba(3,15,31,.84),rgba(3,18,37,.68)),
+      url("./assets/neumatico-mineria.webp?v=3") !important;
+    background-position:center 48% !important;
+  }
+  .hero-brand-panel{width:100% !important;max-width:340px !important;padding:16px !important;min-height:0 !important}
+  .hero-brand-logo{width:50px !important;max-width:50px !important;max-height:50px !important}
+  .hero-brand-copy{padding-left:12px !important;gap:7px !important}
+  .hero-brand-copy span{font-size:9px !important}
+  .hero-brand-copy strong{font-size:21px !important}
+  #tema-ot .topic-image{height:190px}
+}
