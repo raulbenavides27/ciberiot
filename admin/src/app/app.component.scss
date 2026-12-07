@@ -158,3 +158,10 @@
   color: #eaf4ff;
   background: transparent;
 }
+
+.logout{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 9px;border:1px solid #42627e;border-radius:7px;color:#eaf4ff;background:#102f50;font-size:11px;line-height:1;cursor:pointer;white-space:nowrap}
+.logout ion-icon{font-size:16px}
+.logout span{display:inline}
+.logout:hover{background:#17476a;border-color:#6ca5c8}
+.logout:focus-visible{outline:2px solid #53c6dc;outline-offset:2px}
+@media(max-width:760px){.logout{padding:7px 8px;font-size:10px}}
