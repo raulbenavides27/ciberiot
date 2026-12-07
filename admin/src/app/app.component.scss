@@ -283,3 +283,14 @@
   background-color:#0b2948 !important;
   color-scheme:dark;
 }
+
+
+/* Espaciado interior de los campos: evita que el texto quede pegado al borde */
+.login-card .firebase-login-fields ion-input{
+  --padding-start:14px !important;
+  --padding-end:14px !important;
+}
+.login-card .firebase-login-fields ion-input::part(native){
+  padding-inline:14px !important;
+  box-sizing:border-box;
+}
