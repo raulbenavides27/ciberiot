@@ -1,0 +1,22 @@
+# Dependencias de Node.js
+node_modules/
+
+# Caché y compilación de Angular
+.angular/cache/
+**/.angular/cache/
+*.tsbuildinfo
+dist/
+
+# Archivos locales del sistema y del editor
+.DS_Store
+Thumbs.db
+
+# Archivos temporales y cobertura
+coverage/
+*.log
+
+# Firebase local
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
