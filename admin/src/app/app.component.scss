@@ -183,3 +183,72 @@
 .profile-menu>.profile-logout{color:#ffd7d7;cursor:pointer}
 .profile-menu>.profile-logout:hover{background:#ffffff12}
 @media(max-width:760px){.profile-menu{right:0;width:min(250px,calc(100vw - 30px))}}
+
+
+/* Acceso Firebase: inputs integrados con la identidad visual oscura del login */
+.login-card .firebase-login-fields{display:flex;flex-direction:column;gap:14px}
+.login-card .firebase-login-fields ion-input{
+  display:block;
+  width:100%;
+  min-height:58px;
+  margin:0;
+  padding:0 13px;
+  border:1px solid #315779;
+  border-radius:9px;
+  background:rgba(5,24,47,.72);
+  color:#edf7ff;
+  --background:transparent;
+  --color:#edf7ff;
+  --placeholder-color:#91aabe;
+  --placeholder-opacity:1;
+  --highlight-color-focused:#61c9d6;
+  --highlight-color-valid:#61c9d6;
+  --padding-start:0;
+  --padding-end:0;
+  --padding-top:7px;
+  --padding-bottom:7px;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.login-card .firebase-login-fields ion-input::part(native){
+  background:transparent !important;
+  color:#edf7ff !important;
+  caret-color:#70d5df;
+  font-family:Inter,Arial,sans-serif;
+  font-size:14px;
+  line-height:1.4;
+}
+.login-card .firebase-login-fields ion-input::part(label){
+  color:#9fc4d8;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.02em;
+}
+.login-card .firebase-login-fields ion-input:focus-within{
+  border-color:#62c5d5;
+  box-shadow:0 0 0 3px rgba(98,197,213,.13);
+}
+.login-card .firebase-login-fields ion-input input:-webkit-autofill,
+.login-card .firebase-login-fields ion-input input:-webkit-autofill:hover,
+.login-card .firebase-login-fields ion-input input:-webkit-autofill:focus{
+  -webkit-text-fill-color:#edf7ff !important;
+  caret-color:#70d5df;
+  -webkit-box-shadow:0 0 0 1000px #0b2948 inset !important;
+  box-shadow:0 0 0 1000px #0b2948 inset !important;
+  border-radius:5px;
+}
+.login-card .firebase-login-fields ion-input.has-focus{
+  --highlight-color-focused:#62c5d5;
+}
+.login-card .firebase-login-fields .login-error{
+  margin:0;
+  padding:10px 12px;
+  border:1px solid rgba(255,116,116,.35);
+  border-radius:8px;
+  background:rgba(125,35,48,.18);
+  color:#ffb8b8;
+  font-size:12px;
+  line-height:1.45;
+}
+.login-card .firebase-login-fields .login-submit{
+  margin-top:4px;
+}
