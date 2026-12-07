@@ -165,3 +165,21 @@
 .logout:hover{background:#17476a;border-color:#6ca5c8}
 .logout:focus-visible{outline:2px solid #53c6dc;outline-offset:2px}
 @media(max-width:760px){.logout{padding:7px 8px;font-size:10px}}
+
+/* Menú de perfil: mantiene el encabezado compacto y concentra acciones de cuenta */
+.profile-menu-wrap{position:relative;display:flex;align-items:center}
+.profile-trigger{border:0;cursor:pointer;font:inherit}
+.profile-trigger:hover{box-shadow:0 0 0 3px #68b8c833}
+.profile-trigger:focus-visible{outline:2px solid #68b8c8;outline-offset:3px}
+.profile-menu{position:absolute;top:calc(100% + 12px);right:0;width:250px;padding:8px;background:#0b2037;border:1px solid #294b69;border-radius:10px;box-shadow:0 14px 35px #020b18a8;z-index:30;color:#e7f1f8}
+.profile-menu-heading{padding:10px 11px 12px;border-bottom:1px solid #ffffff20;margin-bottom:6px;min-width:0}
+.profile-menu-heading b,.profile-menu-heading small{display:block;overflow-wrap:anywhere}
+.profile-menu-heading b{font-size:11px;font-weight:600}
+.profile-menu-heading small{font-size:10px;color:#91aabe;margin-top:4px}
+.profile-menu>button{width:100%;display:flex;align-items:center;gap:9px;padding:10px 11px;border:0;border-radius:6px;background:transparent;color:#dce9f2;text-align:left;font:inherit;font-size:11px}
+.profile-menu>button ion-icon{font-size:16px}
+.profile-menu>button:disabled{opacity:.65;cursor:not-allowed}
+.profile-menu>button span{margin-left:auto;font-size:9px;color:#8da8bc}
+.profile-menu>.profile-logout{color:#ffd7d7;cursor:pointer}
+.profile-menu>.profile-logout:hover{background:#ffffff12}
+@media(max-width:760px){.profile-menu{right:0;width:min(250px,calc(100vw - 30px))}}
