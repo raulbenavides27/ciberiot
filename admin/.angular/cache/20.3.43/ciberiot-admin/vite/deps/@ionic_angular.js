@@ -1,22 +1,37 @@
 import {
   menuController
-} from "./chunk-ETQ3NRUQ.js";
-import {
-  iosTransitionAnimation
-} from "./chunk-RKYWZ7FP.js";
+} from "./chunk-ZJRLCF4K.js";
 import {
   mdTransitionAnimation
-} from "./chunk-UAPFVJSR.js";
+} from "./chunk-MFCYCYF7.js";
 import {
   getTimeGivenProgression
 } from "./chunk-TA2MDBQV.js";
 import {
+  iosTransitionAnimation
+} from "./chunk-U2A5OXLB.js";
+import {
   getIonPageElement
-} from "./chunk-IBZ4QRO7.js";
+} from "./chunk-RCNQWBFO.js";
+import "./chunk-MQTNDA5Q.js";
+import "./chunk-NULJWI7D.js";
+import {
+  c,
+  e,
+  f,
+  l,
+  o,
+  r,
+  r2,
+  s,
+  t,
+  t2,
+  zt
+} from "./chunk-5AY2GWSL.js";
 import {
   IonicSafeString,
   setupConfig
-} from "./chunk-QSLPOUOM.js";
+} from "./chunk-O4XZP2AX.js";
 import {
   actionSheetController,
   alertController,
@@ -25,40 +40,40 @@ import {
   pickerController,
   popoverController,
   toastController
-} from "./chunk-CWUWNLFP.js";
-import "./chunk-PRCO33WP.js";
-import {
-  createAnimation
-} from "./chunk-XJLDCJXB.js";
-import {
-  createGesture
-} from "./chunk-TLW2JEL4.js";
-import "./chunk-D32SLB5J.js";
-import "./chunk-WZID5NRH.js";
-import "./chunk-DWC2MENN.js";
-import "./chunk-BENY43TZ.js";
-import "./chunk-HURNZKHA.js";
+} from "./chunk-O4WFKL7I.js";
+import "./chunk-XSOBGX5S.js";
 import {
   openURL
-} from "./chunk-O2OOYHFK.js";
+} from "./chunk-BN7CDWP5.js";
 import {
   getPlatforms,
   initialize,
   isPlatform
-} from "./chunk-P4XKY5MV.js";
+} from "./chunk-5F27EKVD.js";
+import {
+  createAnimation
+} from "./chunk-WPA4XNF3.js";
+import "./chunk-QK6VQ4ZV.js";
+import "./chunk-HURNZKHA.js";
+import {
+  createGesture
+} from "./chunk-TLW2JEL4.js";
+import "./chunk-D32SLB5J.js";
+import "./chunk-CGQKQ6H4.js";
+import "./chunk-DWC2MENN.js";
 import {
   bootstrapLazy
-} from "./chunk-WBWMFOGS.js";
+} from "./chunk-CJ26RCJR.js";
 import {
   MaxValidator,
   MinValidator,
   NG_VALIDATORS,
   NG_VALUE_ACCESSOR,
   NgControl
-} from "./chunk-BYC7QXAI.js";
+} from "./chunk-ZH2BI5FK.js";
 import {
   Title
-} from "./chunk-73BB6HKI.js";
+} from "./chunk-GDOMK4GH.js";
 import {
   CommonModule,
   HashLocationStrategy,
@@ -69,28 +84,24 @@ import {
   NgTemplateOutlet,
   PathLocationStrategy,
   ViewportScroller
-} from "./chunk-QKCUWBQO.js";
+} from "./chunk-TXJ2YTVL.js";
 import {
   APP_BOOTSTRAP_LISTENER,
   APP_INITIALIZER,
   ApplicationRef,
   Attribute,
-  BehaviorSubject,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Compiler,
   Component,
-  ConnectableObservable,
   Console,
   ContentChild,
   ContentChildren,
   DOCUMENT,
   DestroyRef,
   Directive,
-  EMPTY,
   ENVIRONMENT_INITIALIZER,
   ElementRef,
-  EmptyError,
   EnvironmentInjector,
   EventEmitter,
   HostAttributeToken,
@@ -106,66 +117,34 @@ import {
   NgModule,
   NgModuleFactory$1,
   NgZone,
-  Observable,
   Optional,
   Output,
   PendingTasksInternal,
   Renderer2,
   RuntimeError,
   SkipSelf,
-  Subject,
-  Subscription,
   TemplateRef,
   Version,
   ViewChild,
   ViewContainerRef,
-  __decorate,
   afterNextRender,
   booleanAttribute,
-  catchError,
-  combineLatest,
-  concat,
-  concatMap,
   createComponent,
   createEnvironmentInjector,
-  defaultIfEmpty,
-  defer,
-  distinctUntilChanged,
-  filter,
-  finalize,
-  first,
   formatRuntimeError,
   forwardRef,
-  from,
-  fromEvent,
   inject,
   input,
   isInjectable,
   isNgModule,
-  isObservable,
   isPromise,
   isStandalone,
-  last,
-  map,
-  mergeAll,
-  mergeMap,
-  of,
   performanceMarkFeature,
-  pipe,
   provideAppInitializer,
-  refCount,
   reflectComponentType,
   runInInjectionContext,
-  scan,
   setClassMetadata,
   signal,
-  startWith,
-  switchMap,
-  take,
-  takeLast,
-  takeUntil,
-  tap,
-  throwError,
   untracked,
   ɵɵInheritDefinitionFeature,
   ɵɵNgOnChangesFeature,
@@ -202,28 +181,53 @@ import {
   ɵɵsanitizeUrlOrResourceUrl,
   ɵɵtemplate,
   ɵɵviewQuery
-} from "./chunk-LCHGPK3V.js";
-import "./chunk-MQTNDA5Q.js";
-import "./chunk-NULJWI7D.js";
+} from "./chunk-JYR3RN5S.js";
 import {
-  c,
-  e,
-  f,
-  l,
-  o,
-  r,
-  r2,
-  s,
-  t,
-  t2,
-  zt
-} from "./chunk-5AY2GWSL.js";
+  BehaviorSubject,
+  ConnectableObservable,
+  EMPTY,
+  EmptyError,
+  Observable,
+  Subject,
+  Subscription,
+  catchError,
+  combineLatest,
+  concat,
+  concatMap,
+  defaultIfEmpty,
+  defer,
+  distinctUntilChanged,
+  filter,
+  finalize,
+  first,
+  from,
+  fromEvent,
+  isObservable,
+  last,
+  map,
+  mergeAll,
+  mergeMap,
+  of,
+  pipe,
+  refCount,
+  scan,
+  startWith,
+  switchMap,
+  take,
+  takeLast,
+  takeUntil,
+  tap,
+  throwError
+} from "./chunk-WGEVAD4V.js";
+import {
+  __decorate
+} from "./chunk-AQI5ROQR.js";
 import {
   __async,
   __objRest,
   __spreadProps,
   __spreadValues
-} from "./chunk-QHQP2P2Z.js";
+} from "./chunk-VKXDQDEG.js";
 
 // node_modules/@angular/router/fesm2022/router2.mjs
 var PRIMARY_OUTLET = "primary";
