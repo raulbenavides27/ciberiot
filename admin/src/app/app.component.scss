@@ -127,3 +127,34 @@
   .calendar-nav{gap:2px}
   .calendar-nav ion-button{font-size:10px}
 }
+
+
+/* Programa semanal: contraste de controles sobre panel oscuro */
+.weekly-config ion-item {
+  --background: transparent;
+  --color: #eaf4ff;
+  --border-color: #315779;
+  color: #eaf4ff;
+}
+.weekly-config ion-label,
+.weekly-config ion-select,
+.weekly-config ion-checkbox,
+.weekly-config ion-checkbox::part(label) {
+  color: #eaf4ff;
+  --color: #eaf4ff;
+}
+.weekly-config ion-select {
+  --placeholder-color: #b5c9e3;
+  --placeholder-opacity: 1;
+}
+.weekly-config ion-checkbox {
+  --checkbox-background: #12395f;
+  --checkbox-background-checked: #20a5bd;
+  --border-color: #8fb1d0;
+  --border-color-checked: #20a5bd;
+  --checkmark-color: #071b35;
+}
+.weekly-config ion-item::part(native) {
+  color: #eaf4ff;
+  background: transparent;
+}
