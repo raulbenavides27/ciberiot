@@ -252,3 +252,34 @@
 .login-card .firebase-login-fields .login-submit{
   margin-top:4px;
 }
+
+
+/* Ajuste específico para el input nativo dentro del Shadow DOM de Ionic.
+   El autocompletado del navegador debe conservar el tema oscuro del login. */
+.login-card .firebase-login-fields ion-input{
+  --background:#0b2948 !important;
+  --color:#edf7ff !important;
+  --placeholder-color:#9bb8cc !important;
+  --placeholder-opacity:1;
+  color-scheme:dark;
+}
+.login-card .firebase-login-fields ion-input::part(native){
+  background-color:#0b2948 !important;
+  background-image:none !important;
+  color:#edf7ff !important;
+  -webkit-text-fill-color:#edf7ff !important;
+  caret-color:#70d5df !important;
+  color-scheme:dark;
+  border-radius:6px;
+}
+.login-card .firebase-login-fields ion-input::part(native):-webkit-autofill,
+.login-card .firebase-login-fields ion-input::part(native):-webkit-autofill:hover,
+.login-card .firebase-login-fields ion-input::part(native):-webkit-autofill:focus,
+.login-card .firebase-login-fields ion-input::part(native):-webkit-autofill:active{
+  -webkit-text-fill-color:#edf7ff !important;
+  caret-color:#70d5df !important;
+  -webkit-box-shadow:0 0 0 1000px #0b2948 inset !important;
+  box-shadow:0 0 0 1000px #0b2948 inset !important;
+  background-color:#0b2948 !important;
+  color-scheme:dark;
+}
