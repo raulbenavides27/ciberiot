@@ -6,14 +6,11 @@
       "**/.*",
       "**/node_modules/**"
     ],
-    "redirects": [
+    "rewrites": [
       {
         "source": "/admin",
-        "destination": "/admin/",
-        "type": 301
-      }
-    ],
-    "rewrites": [
+        "destination": "/admin/index.html"
+      },
       {
         "source": "/admin/**",
         "destination": "/admin/index.html"
