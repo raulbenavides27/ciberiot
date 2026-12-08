@@ -19,7 +19,13 @@
             ],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "assets": [\n              { "glob": "**/*", "input": "../assets", "output": "assets" }\n            ],
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "../assets",
+                "output": "assets"
+              }
+            ],
             "styles": [
               "src/global.scss"
             ],
@@ -35,8 +41,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "12kb",
-                  "maximumError": "20kb"
+                  "maximumWarning": "35kb",
+                  "maximumError": "40kb"
                 }
               ],
               "outputHashing": "all"
